@@ -225,7 +225,7 @@ def run_travel_agent(user_message: str, chat_history: List[Dict[str, str]]) -> s
     if not gemini_api_key:
         raise ValueError("GEMINI_API_KEY is missing. Please add it to your Secrets/Environment variables.")
 
-    llm = LLM(model="gemini/gemini-3.6-flash", api_key=gemini_api_key, temperature=0.4)
+    llm = LLM(model="gemini/gemini-3.8-flash", api_key=gemini_api_key, temperature=0.4)
     tools = [DestinationSearchTool(), WeatherCheckerTool(), ItineraryGeneratorTool()]
 
     travel_planner_agent = Agent(
