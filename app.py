@@ -229,7 +229,7 @@ def run_travel_agent(user_message: str, chat_history: List[Dict[str, str]]) -> s
         raise ValueError("GROQ_API_KEY is missing. Please add it to your Secrets/Environment variables.")
 
     llm = LLM(
-        model="openai/gpt-oss-120b",
+        model="openai/openai/gpt-oss-120b",
         custom_openai=True,
         base_url="https://api.groq.com/openai/v1",
         api_key=groq_api_key,
