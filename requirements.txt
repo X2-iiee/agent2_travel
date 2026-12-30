@@ -1,5 +1,5 @@
-crewai[google-genai]>=1.15.54
-google-genai
+crewai[litellm]>=1.15.54
+litellm
 streamlit>=1.69.0
 tavily-python>=0.8.5
 requests>=2.32.0
