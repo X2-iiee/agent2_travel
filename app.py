@@ -221,11 +221,11 @@ class ItineraryGeneratorTool(BaseTool):
 # CREWAI AGENT
 # ==========================================
 def run_travel_agent(user_message: str, chat_history: List[Dict[str, str]]) -> str:
-    gemini_api_key = os.getenv("GEMINI_API_KEY")
-    if not gemini_api_key:
-        raise ValueError("GEMINI_API_KEY is missing. Please add it to your Secrets/Environment variables.")
+    groq_api_key = os.getenv("GROQ_API_KEY")
+    if not groq_api_key:
+        raise ValueError("GROQ_API_KEY is missing. Please add it to your Secrets/Environment variables.")
 
-    llm = LLM(model="gemini/gemini-3.8-flash", api_key=gemini_api_key, temperature=0.4)
+    llm = LLM(model="groq/llama-3.3-70b-versatile", api_key=groq_api_key, temperature=0.4)
     tools = [DestinationSearchTool(), WeatherCheckerTool(), ItineraryGeneratorTool()]
 
     travel_planner_agent = Agent(
